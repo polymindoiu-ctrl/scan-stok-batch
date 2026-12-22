@@ -422,6 +422,15 @@ input[readonly] { background-color: #f1f5f9; color: #64748b; cursor: not-allowed
         </label>
         <span id="upsertToggleStatus" class="upsert-status-off">OFF</span>
       </div>
+      <!-- 8b. Mode Smart Upsert -->
+      <div class="upsert-toggle-wrapper" style="margin-top: 8px;">
+        <span class="upsert-toggle-label">Mode Smart Upsert</span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="smartUpsertToggle">
+          <span class="toggle-slider"></span>
+        </label>
+        <span id="smartUpsertToggleStatus" class="upsert-status-off">OFF</span>
+      </div>
 
       <!-- 9. Simpan Data -->
       <button type="button" id="btnSave" class="btn btn-primary" style="margin-top: 12px;">
@@ -1157,13 +1166,27 @@ async function handleSave() {
       resetFullForm();
     } else {
       const upsertModeOn = document.getElementById("upsertToggle").checked;
+      const smartUpsertModeOn = document.getElementById("smartUpsertToggle").checked;
       // PENTING: Selalu gunakan tanggal hari ini, BUKAN selectedHistoryDate
       const todayISO = getTodayISOString();
-      const existing = upsertModeOn ? stockData.find(d =>
-        String(d.itemnumber).trim() === itemCode &&
-        String(d.batch).trim() === batch &&
-        String(d.tanggal).trim() === todayISO
-      ) : null;
+      let existing;
+      if (smartUpsertModeOn) {
+        existing = stockData.find(d =>
+          String(d.itemnumber).trim() === itemCode &&
+          String(d.itemname).trim() === itemName &&
+          String(d.batch).trim() === batch &&
+          String(d.tanggal).trim() === todayISO &&
+          String(d.remark).trim() === remark
+        );
+      } else if (upsertModeOn) {
+        existing = stockData.find(d =>
+          String(d.itemnumber).trim() === itemCode &&
+          String(d.batch).trim() === batch &&
+          String(d.tanggal).trim() === todayISO
+        );
+      } else {
+        existing = null;
+      }
 
       showLoading(true, upsertModeOn ? "Memeriksa data duplikat..." : "Menyimpan data baru...");
 
