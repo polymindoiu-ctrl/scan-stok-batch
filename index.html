@@ -753,6 +753,24 @@ function setupEventListeners() {
     applyUpsertToggleUI(isOn);
   });
 
+  /* ✅ SMART UPSERT TOGGLE — default ON saat pertama akses */
+const smartUpsertToggle = document.getElementById("smartUpsertToggle");
+const smartUpsertStatus = document.getElementById("smartUpsertToggleStatus");
+function applySmartUpsertToggleUI(isOn) {
+  smartUpsertStatus.textContent = isOn ? "ON" : "OFF";
+  smartUpsertStatus.className = isOn ? "upsert-status-on" : "upsert-status-off";
+}
+const savedSmartUpsert = localStorage.getItem("smartUpsertMode");
+// ✅ default ON kalau belum pernah disimpan (first access)
+const initSmartUpsert = savedSmartUpsert === null ? true : savedSmartUpsert === "true";
+smartUpsertToggle.checked = initSmartUpsert;
+applySmartUpsertToggleUI(initSmartUpsert);
+smartUpsertToggle.addEventListener("change", () => {
+  const isOn = smartUpsertToggle.checked;
+  localStorage.setItem("smartUpsertMode", isOn);
+  applySmartUpsertToggleUI(isOn);
+});
+
   document.getElementById("btnScanQR").addEventListener("click", startQRScanner);
   document.getElementById("btnCloseScanner").addEventListener("click", stopQRScanner);
   document.getElementById("btnSave").addEventListener("click", handleSave);
