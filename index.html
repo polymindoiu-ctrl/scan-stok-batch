@@ -350,10 +350,16 @@ input[readonly] { background-color: #f1f5f9; color: #64748b; cursor: not-allowed
     <button type="button" id="btnScanQR" class="btn btn-primary" style="margin-bottom: 16px;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
       SCAN QR
+
     </button>
+      <!-- 1. Tanggal Transaksi -->
+      <div class="form-group">
+        <label>Tanggal Transaksi</label>
+        <input type="text" id="displayTanggal" readonly>
+      </div>
 
     <form id="stockForm" autocomplete="off" onsubmit="return false;">
-      <!-- 1. Item Code -->
+      <!-- 2. Item Code -->
       <div class="form-group">
         <label for="itemCode">Item Code <span class="req">*</span></label>
         <div class="search-input-wrapper">
@@ -390,14 +396,8 @@ input[readonly] { background-color: #f1f5f9; color: #64748b; cursor: not-allowed
         <input type="number" id="qtyStokInput" step="any" min="0" inputmode="decimal" placeholder="Masukkan qty stok (opsional)">
         <div id="lastStockInfo" class="info-text">💡 Stok terakhir: -</div>
       </div>
-
-      <!-- 5. Qty In -->
-      <div class="form-group">
-        <label for="qtyInInput">Qty In</label>
-        <input type="number" id="qtyInInput" step="any" min="0" inputmode="decimal" placeholder="Masukkan qty in (opsional)">
-      </div>
       
-      <!-- 6. Remark -->
+      <!-- 5. Remark -->
       <div class="form-group">
         <label for="remarkInput">Remark</label>
         <div class="search-input-wrapper">
@@ -407,13 +407,13 @@ input[readonly] { background-color: #f1f5f9; color: #64748b; cursor: not-allowed
         <div id="remarkSuggestions" class="suggestions-list"></div>
       </div>
 
-      <!-- 7. Tanggal Transaksi -->
+      <!-- 6. Qty In -->
       <div class="form-group">
-        <label>Tanggal Transaksi</label>
-        <input type="text" id="displayTanggal" readonly>
+        <label for="qtyInInput">Qty In</label>
+        <input type="number" id="qtyInInput" step="any" min="0" inputmode="decimal" placeholder="Masukkan qty in (opsional)">
       </div>
-
-      <!-- 8. Mode Upsert -->
+      
+      <!-- 7. Mode Upsert -->
       <div class="upsert-toggle-wrapper">
         <span class="upsert-toggle-label">Mode Upsert</span>
         <label class="toggle-switch">
@@ -422,22 +422,23 @@ input[readonly] { background-color: #f1f5f9; color: #64748b; cursor: not-allowed
         </label>
         <span id="upsertToggleStatus" class="upsert-status-off">OFF</span>
       </div>
-      <!-- 8b. Mode Smart Upsert -->
+      
+      <!-- 7b. Mode Smart Upsert -->
       <div class="upsert-toggle-wrapper" style="margin-top: 8px;">
         <span class="upsert-toggle-label">Mode Smart Upsert</span>
         <label class="toggle-switch">
           <input type="checkbox" id="smartUpsertToggle">
           <span class="toggle-slider"></span>
         </label>
-        <span id="smartUpsertToggleStatus" class="upsert-status-off">OFF</span>
+        <span id="smartUpsertToggleStatus" class="upsert-status-on">ON</span>
       </div>
 
-      <!-- 9. Simpan Data -->
+      <!-- 8. Simpan Data -->
       <button type="button" id="btnSave" class="btn btn-primary" style="margin-top: 12px;">
         SIMPAN DATA
       </button>
 
-      <!-- 10. Input Item Baru -->
+      <!-- 9. Input Item Baru -->
       <div class="action-group">
         <button type="button" id="btnResetAll" class="btn btn-secondary">
           INPUT ITEM BARU
