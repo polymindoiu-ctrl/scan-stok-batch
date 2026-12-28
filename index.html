@@ -413,7 +413,12 @@ input[readonly] { background-color: #f1f5f9; color: #64748b; cursor: not-allowed
         <input type="number" id="qtyInInput" step="any" min="0" inputmode="decimal" placeholder="Masukkan qty in (opsional)">
       </div>
       
-      <!-- 7. Mode Upsert -->
+      <!-- 7. Simpan Data -->
+      <button type="button" id="btnSave" class="btn btn-primary" style="margin-top: 12px;">
+        SIMPAN DATA
+      </button>
+
+      <!-- 8. Mode Upsert -->
       <div class="upsert-toggle-wrapper">
         <span class="upsert-toggle-label">Mode Upsert</span>
         <label class="toggle-switch">
@@ -423,7 +428,7 @@ input[readonly] { background-color: #f1f5f9; color: #64748b; cursor: not-allowed
         <span id="upsertToggleStatus" class="upsert-status-off">OFF</span>
       </div>
       
-      <!-- 7b. Mode Smart Upsert -->
+      <!-- 8b. Mode Smart Upsert -->
       <div class="upsert-toggle-wrapper" style="margin-top: 8px;">
         <span class="upsert-toggle-label">Mode Smart Upsert</span>
         <label class="toggle-switch">
@@ -432,11 +437,6 @@ input[readonly] { background-color: #f1f5f9; color: #64748b; cursor: not-allowed
         </label>
         <span id="smartUpsertToggleStatus" class="upsert-status-on">ON</span>
       </div>
-
-      <!-- 8. Simpan Data -->
-      <button type="button" id="btnSave" class="btn btn-primary" style="margin-top: 12px;">
-        SIMPAN DATA
-      </button>
 
       <!-- 9. Input Item Baru -->
       <div class="action-group">
